@@ -139,6 +139,7 @@ function nacrtajIgru() {
     ctx.textBaseline = "top";
     ctx.font = "bold 15px Helvetica, Verdana, Arial, sans-serif";
     ctx.fillText("Bodovi: " + bodovi, 20, 20);
+    ctx.textAlign = "right";
     ctx.fillText("Rekord: " + rekord, platno.width - 100, 20);
 
     for (let i = 0; i < cigle.length; i++) {
