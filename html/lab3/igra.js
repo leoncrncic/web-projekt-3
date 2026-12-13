@@ -164,7 +164,7 @@ function nacrtajIgru() {
     }
 }
 
-function pogodiCiglu(cigla) {
+function pogodiCiglu(cigla, udaracUKut) {
     cigla.vidljiva = false;
     bodovi++;
     if (bodovi > rekord) {
@@ -176,11 +176,13 @@ function pogodiCiglu(cigla) {
         }
     }
 
-    // Obje komponente povećavamo u istom omjeru da sačuvamo kut.
-    const novaBrzina = brzina + 4;
-    loptica.vx *= novaBrzina / brzina;
-    loptica.vy *= novaBrzina / brzina;
-    brzina = novaBrzina;
+    if (udaracUKut) {
+        // Obje komponente povećavamo u istom omjeru da sačuvamo kut.
+        const novaBrzina = brzina + 4;
+        loptica.vx *= novaBrzina / brzina;
+        loptica.vy *= novaBrzina / brzina;
+        brzina = novaBrzina;
+    }
 
     if (bodovi === BROJ_CIGLI) {
         stanje = "pobjeda";
@@ -236,15 +238,17 @@ function pomakniLopticu(dt) {
 
         // Stari položaj pokazuje s koje je strane loptica ušla u ciglu.
         // Pri udarcu u kut oba uvjeta mogu biti ispunjena.
-        if (stariX + loptica.sirina <= cigla.x || stariX >= cigla.x + cigla.sirina) {
+        const sudarX = stariX + loptica.sirina <= cigla.x || stariX >= cigla.x + cigla.sirina;
+        const sudarY = stariY + loptica.visina <= cigla.y || stariY >= cigla.y + cigla.visina;
+        if (sudarX) {
             loptica.x = stariX;
             loptica.vx = -loptica.vx;
         }
-        if (stariY + loptica.visina <= cigla.y || stariY >= cigla.y + cigla.visina) {
+        if (sudarY) {
             loptica.y = stariY;
             loptica.vy = -loptica.vy;
         }
-        pogodiCiglu(cigla);
+        pogodiCiglu(cigla, sudarX && sudarY);
         break;
     }
 }
